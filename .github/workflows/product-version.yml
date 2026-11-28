@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   product-version:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, mac-local]
     steps:
       - uses: actions/checkout@v4
 
