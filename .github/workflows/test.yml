@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, mac-local]
     steps:
       - uses: actions/checkout@v4
 
@@ -31,15 +31,15 @@ jobs:
         env:
           JWT_SECRET: ci-test-secret
           # Stop Testcontainers' Ryuk reaper killing the Postgres container while tests still hold
-          # pooled connections (which surfaces a FATAL 57P01 as an unhandled error). Runner VMs are
-          # ephemeral, so nothing leaks.
+          # pooled connections (which surfaces a FATAL 57P01 as an unhandled error). Each suite stops its
+          # own container; on the self-hosted Mac runner a crashed suite can leave one behind.
           TESTCONTAINERS_RYUK_DISABLED: "true"
 
   # Playwright E2E — the @upgrade-critical subset, run against a real server (deploy/server.ts) on a fresh
   # SQLite DB with the built-in `mock` provider, so it needs no API keys. Boots its own server via the
   # Playwright config's managed webServer.
   e2e-upgrade-critical:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, mac-local]
     steps:
       - uses: actions/checkout@v4
 
